@@ -1,0 +1,8 @@
+Bricolage Grotesque
+Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)
+
+Cette police est distribuée sous la licence SIL Open Font License, version 1.1.
+Texte complet de la licence : https://openfontlicense.org
+
+Fichier utilisé ici : sous-ensemble « latin », au format WOFF2, tel que fourni par Google Fonts.
+Il est hébergé sur ce site pour qu'aucune requête ne parte vers Google.
