@@ -131,11 +131,13 @@
     border-radius: 1.2rem; padding: 1.2rem;
   }
   .etapes li::before {
-    content: counter(etape); grid-row: span 3; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+    content: counter(etape); grid-column: 1; grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; border-radius: 50%;
     background: var(--sur-bleu); color: var(--bleu-nuit); display: grid; place-items: center;
     font: 800 1.2rem/1 var(--titre);
   }
+  .etapes li > * { grid-column: 2; }
   .etapes h3 { font-size: 1.2rem; }
+  .etapes .aide { font-size: 0.85rem; border-left: 2px solid rgb(255 255 255 / 0.35); padding-left: 0.7rem; }
   .etapes p { color: var(--sur-bleu-doux); font-size: 0.95rem; }
   .etapes .bouton { justify-self: start; margin-top: 0.5rem; font-size: 0.95rem; padding: 0.8rem 1.1rem; }
   .petit { font-size: 0.85rem; color: var(--sur-bleu-doux); }
@@ -205,7 +207,8 @@
     <ol class="etapes">
       <li>
         <h3>Rejoignez le groupe des testeurs</h3>
-        <p>Avec le compte Google de votre téléphone Android. Votre demande est acceptée rapidement.</p>
+        <p>Connectez-vous avec le compte Google de votre téléphone Android, puis appuyez sur « Demander à rejoindre le groupe ». Votre demande est acceptée rapidement.</p>
+        <p class="aide">Le message « Vous ne pouvez pas voir les contenus de ce groupe » est normal : il disparaît une fois la demande acceptée.</p>
         <a class="bouton" href="https://groups.google.com/g/myrevent-testeurs" target="_blank" rel="noopener">Rejoindre le groupe <span aria-hidden="true">↗</span></a>
       </li>
       <li>
