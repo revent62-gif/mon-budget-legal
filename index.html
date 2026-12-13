@@ -29,7 +29,8 @@
     font-weight: 500 800; font-style: normal; font-display: swap;
   }
   /* Mise en page : un bandeau bleu (titre + 3 téléphones en éventail qui en débordent),
-     puis une colonne : les 3 espaces, 3 chiffres, les 2 étapes pour devenir testeur. */
+     puis une colonne : les 3 cas (une image chacun), 3 chiffres, 4 questions, les 2 étapes
+     pour devenir testeur. Maquette validée le 13/12/2026 (docs/maquettes/2026-12-13). */
   :root {
     --fond: #F4F7FC;
     --carte: #FFFFFF;
@@ -109,19 +110,35 @@
   .eventail .gauche { transform: rotate(-7deg) translateY(1.2rem); }
   .eventail .droite { transform: rotate(7deg) translateY(1.2rem); }
 
-  /* Les trois espaces */
-  .espaces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; max-width: 46rem; margin: 11rem auto 0; text-align: center; }
-  .espaces h2 { font-size: clamp(1.05rem, 3vw, 1.4rem); }
-  .espaces p { font-size: 0.9rem; color: var(--encre-douce); }
+  /* Les trois cas, une image chacun (à gauche, puis à droite, puis à gauche) */
+  .cas { display: grid; gap: 3rem; max-width: 52rem; margin: 12rem auto 0; }
+  .un-cas { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr); grid-template-areas: "image texte"; gap: 1.4rem; align-items: center; }
+  .un-cas:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); grid-template-areas: "texte image"; }
+  .un-cas .tel { grid-area: image; border-width: 0.4rem; border-radius: 1.8rem; box-shadow: 0 1.4rem 2.2rem -1.2rem rgb(4 20 50 / 0.45); }
+  .un-cas .tel img { border-radius: 1.45rem; }
+  .un-cas .texte { grid-area: texte; display: grid; gap: 0.6rem; }
+  .etiquette { justify-self: start; font: 700 0.8rem/1 var(--texte); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: rgb(21 101 192 / 0.1); border-radius: 99rem; padding: 0.45rem 0.8rem; }
+  .un-cas h2 { font-size: clamp(1.35rem, 4.2vw, 2.2rem); line-height: 1.1; }
+  .un-cas p { color: var(--encre-douce); font-size: clamp(0.92rem, 2.4vw, 1.05rem); }
+
+  /* Les questions, fermées : on ouvre celle qui intéresse */
+  .questions { max-width: 44rem; margin: 4rem auto 0; display: grid; gap: 0.7rem; }
+  .questions h2 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); text-align: center; margin-bottom: 0.6rem; }
+  .questions details { background: var(--carte); border: 1px solid var(--trait); border-radius: 1rem; padding: 1rem 1.2rem; }
+  .questions summary { cursor: pointer; font: 600 1.05rem/1.3 var(--texte); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  .questions summary::-webkit-details-marker { display: none; }
+  .questions summary::after { content: "+"; font: 700 1.4rem/1 var(--titre); color: var(--accent); }
+  .questions details[open] summary::after { content: "–"; }
+  .questions details p { color: var(--encre-douce); margin-top: 0.6rem; }
 
   /* Les trois chiffres */
-  .chiffres { display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 1.4rem; overflow: hidden; margin-top: 3.5rem; }
+  .chiffres { display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 1.4rem; overflow: hidden; margin-top: 4rem; }
   .chiffres div { background: var(--carte); padding: 1.4rem 1.3rem; display: grid; gap: 0.2rem; }
   .chiffres strong { font: 800 2.6rem/1 var(--titre); color: var(--accent); font-variant-numeric: tabular-nums; }
   .chiffres span { color: var(--encre-douce); font-size: 0.95rem; }
 
   /* Devenir testeur */
-  .testeur { margin-top: 3.5rem; scroll-margin-top: 1.5rem; background: var(--bleu-nuit); color: var(--sur-bleu); border-radius: 1.6rem; padding: 2.4rem 1.4rem; display: grid; gap: 1.6rem; justify-items: center; text-align: center; }
+  .testeur { margin-top: 4rem; scroll-margin-top: 1.5rem; background: var(--bleu-nuit); color: var(--sur-bleu); border-radius: 1.6rem; padding: 2.4rem 1.4rem; display: grid; gap: 1.6rem; justify-items: center; text-align: center; }
   .testeur h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); }
   .testeur > p { color: var(--sur-bleu-doux); }
   .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; width: 100%; max-width: 44rem; counter-reset: etape; }
@@ -151,10 +168,13 @@
 
   @media (min-width: 52rem) {
     .chiffres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .cas { max-width: 46rem; }
+    .un-cas { grid-template-columns: 14rem minmax(0, 1fr); gap: 3.5rem; }
+    .un-cas:nth-child(even) { grid-template-columns: minmax(0, 1fr) 14rem; }
   }
   @media (max-width: 34rem) {
-    .espaces { margin-top: 10rem; }
-    .espaces p { display: none; }
+    .cas { margin-top: 11rem; gap: 2.4rem; }
+    .un-cas { gap: 1rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -181,18 +201,39 @@
       </ul>
     </div>
     <div class="eventail">
-      <figure class="cote gauche"><div class="tel"><img src="images/a-deux.jpg" width="620" height="1343" alt="Le compte commun : les revenus du foyer et ce que chacun verse."></div></figure>
-      <figure class="centre"><div class="tel"><img src="images/seul.jpg" width="620" height="1343" alt="L'accueil : une jauge par catégorie et le disponible jusqu'à la paie."></div></figure>
-      <figure class="cote droite"><div class="tel"><img src="images/entre-amis.jpg" width="620" height="1343" alt="Un groupe de colocation : qui doit quoi à qui."></div></figure>
+      <figure class="cote gauche"><div class="tel"><img src="images/graphiques.jpg" width="620" height="1343" alt="Les graphiques du mois : où part l'argent."></div></figure>
+      <figure class="centre"><div class="tel"><img src="images/accueil.jpg" width="620" height="1343" alt="L'accueil : le reste à vivre jusqu'à la paie."></div></figure>
+      <figure class="cote droite"><div class="tel"><img src="images/simulateur.jpg" width="620" height="1343" alt="Le simulateur : tester une idée avant de décider."></div></figure>
     </div>
   </div>
 </div>
 
 <main class="bord">
-  <div class="espaces">
-    <div><h2>À deux</h2><p>Le compte commun, réparti selon vos revenus.</p></div>
-    <div><h2>Seul</h2><p>Une jauge par catégorie.</p></div>
-    <div><h2>Entre amis</h2><p>Qui doit quoi, en un coup d'œil.</p></div>
+  <div class="cas">
+    <section class="un-cas">
+      <div class="tel"><img src="images/depenses.jpg" width="620" height="1343" alt="La liste des dépenses de courses du mois." loading="lazy"></div>
+      <div class="texte">
+        <span class="etiquette">Seul</span>
+        <h2>Chaque dépense à sa place.</h2>
+        <p>Ajoutez une dépense en deux touches, ou en photographiant le ticket. Une jauge par catégorie vous dit où vous en êtes.</p>
+      </div>
+    </section>
+    <section class="un-cas">
+      <div class="tel"><img src="images/a-deux.jpg" width="620" height="1343" alt="Le foyer : ce que chacun verse selon ses revenus." loading="lazy"></div>
+      <div class="texte">
+        <span class="etiquette">À deux</span>
+        <h2>Un budget commun, bien réparti.</h2>
+        <p>Chacun verse selon ses revenus. Vous voyez les mêmes chiffres sur vos deux téléphones.</p>
+      </div>
+    </section>
+    <section class="un-cas">
+      <div class="tel"><img src="images/entre-amis.jpg" width="620" height="1343" alt="Une colocation : qui doit quoi à qui." loading="lazy"></div>
+      <div class="texte">
+        <span class="etiquette">Entre amis</span>
+        <h2>Coloc, voyage : qui doit quoi à qui.</h2>
+        <p>Notez qui a payé quoi. MyRevent calcule les remboursements, avec le moins de virements possible.</p>
+      </div>
+    </section>
   </div>
 
   <div class="chiffres">
@@ -200,6 +241,26 @@
     <div><strong>0</strong><span>identifiant bancaire demandé</span></div>
     <div><strong>2</strong><span>touches pour ajouter une dépense</span></div>
   </div>
+
+  <section class="questions" aria-labelledby="titre-questions">
+    <h2 id="titre-questions">Vos questions</h2>
+    <details>
+      <summary>Pourquoi créer un compte ?</summary>
+      <p>Pour partager un budget à deux ou en groupe, et retrouver vos chiffres si vous changez de téléphone. Un pseudo, un code secret et votre e-mail suffisent.</p>
+    </details>
+    <details open>
+      <summary>C'est gratuit ?</summary>
+      <p>Pendant le test, oui. Ensuite, l'essentiel reste gratuit, sans limite de durée : votre budget, le foyer, un groupe. Des options payantes permettront d'aller plus loin. Et sans publicité.</p>
+    </details>
+    <details>
+      <summary>Où vont mes données ?</summary>
+      <p>Sur un serveur situé en France. Elles ne sont jamais vendues. Vous pouvez les exporter ou tout effacer depuis l'appli.</p>
+    </details>
+    <details>
+      <summary>Et sur iPhone ?</summary>
+      <p>MyRevent arrive d'abord sur Android.</p>
+    </details>
+  </section>
 
   <section class="testeur" id="testeur" aria-labelledby="titre-testeur">
     <h2 id="titre-testeur">L'appli arrive sur Android.</h2>
