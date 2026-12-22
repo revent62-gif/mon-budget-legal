@@ -21,166 +21,7 @@
 <meta property="og:image:alt" content="MyRevent, budget seul, à deux, en groupe, avec l'accueil de l'appli.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-  /* Police des titres hébergée sur le site (aucune requête vers Google). Licence : fonts/LICENCE.txt */
-  @font-face {
-    font-family: "Bricolage Grotesque";
-    src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
-    font-weight: 500 800; font-style: normal; font-display: swap;
-  }
-  /* Mise en page : un bandeau bleu (titre + 3 téléphones en éventail qui en débordent),
-     puis une colonne : les 3 cas (une image chacun), 3 chiffres, 4 questions, les 2 étapes
-     pour devenir testeur. Maquette validée le 13/12/2026 (docs/maquettes/2026-12-13). */
-  :root {
-    --fond: #F4F7FC;
-    --carte: #FFFFFF;
-    --encre: #10233F;
-    --encre-douce: #4F6079;
-    --trait: #D7E0EC;
-    --accent: #1565C0;
-    --vert: #2E7D32;
-    --bleu: #2196F3;
-    --bleu-fonce: #1976D2;
-    --bleu-nuit: #0D47A1;
-    --sur-bleu: #FFFFFF;
-    --sur-bleu-doux: #D9EAFC;
-    --cadre: #0B1626;
-    --titre: "Bricolage Grotesque", Roboto, system-ui, sans-serif;
-    --texte: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --largeur: 70rem;
-    color-scheme: light;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --fond: #0B1626; --carte: #12213A; --encre: #EAF1FB; --encre-douce: #A6B6CE;
-      --trait: #25374F; --accent: #7DBDFF; --vert: #66BB6A; color-scheme: dark;
-    }
-  }
-
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--fond); color: var(--encre); font: 400 1rem/1.6 var(--texte); }
-  h1, h2, h3 { font-family: var(--titre); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
-  p { margin: 0; }
-  img { max-width: 100%; }
-  a { color: var(--accent); }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .bord {
-    width: 100%; max-width: var(--largeur); margin-inline: auto;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-
-  .bouton {
-    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
-    font: 500 1.05rem/1 var(--texte); text-decoration: none; cursor: pointer;
-    background: var(--sur-bleu); color: var(--bleu-nuit); border: 0; border-radius: 0.9rem;
-    padding: 1.05rem 1.6rem; transition: transform 0.15s ease, background 0.15s ease;
-  }
-  .bouton:hover { background: var(--sur-bleu-doux); transform: translateY(-1px); }
-  .bouton:focus-visible { outline-color: var(--sur-bleu); }
-  .rassure { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.1rem; font-size: 0.9rem; color: var(--sur-bleu-doux); list-style: none; padding: 0; margin: 0; }
-  .rassure li::before { content: "✓"; color: var(--sur-bleu); font-weight: 500; margin-right: 0.35rem; }
-
-  /* Le bandeau */
-  .bandeau {
-    background: linear-gradient(165deg, var(--bleu) 0%, var(--bleu-fonce) 48%, var(--bleu-nuit) 100%);
-    color: var(--sur-bleu); overflow-x: clip; position: relative; z-index: 1;
-    padding-top: env(safe-area-inset-top, 0px);
-  }
-  .entete { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
-  .marque { display: flex; align-items: center; gap: 0.6rem; font: 700 1.2rem/1 var(--titre); color: inherit; text-decoration: none; }
-  .marque img { width: 2.4rem; height: 2.4rem; border-radius: 0.7rem; background: #FFFFFF; }
-  .entete .lien { color: var(--sur-bleu); font-size: 0.9rem; text-decoration: none; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 0.7rem; padding: 0.6rem 0.9rem; }
-  .entete .lien:hover { background: rgb(255 255 255 / 0.12); }
-  .accroche { display: grid; gap: 1.1rem; justify-items: center; text-align: center; padding-block: 2rem 2.6rem; }
-  .accroche h1 { font-size: clamp(2.5rem, 8vw, 5rem); line-height: 1; font-weight: 800; max-width: 15ch; }
-  .sous { font: 500 clamp(1.25rem, 3.5vw, 1.8rem)/1.2 var(--titre); color: var(--sur-bleu-doux); }
-
-  .tel {
-    width: 100%; max-width: 100%; aspect-ratio: 620 / 1343; background: var(--cadre);
-    border: 0.5rem solid var(--cadre); border-radius: 2.3rem; overflow: hidden;
-    box-shadow: 0 2rem 3rem -1.4rem rgb(4 20 50 / 0.6);
-  }
-  .tel img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1.8rem; }
-  .eventail { display: flex; justify-content: center; align-items: flex-end; max-width: 46rem; margin: 0 auto -9rem; padding-inline: 0.5rem; }
-  .eventail figure { margin: 0; min-width: 0; }
-  .eventail .cote { flex: 0 1 29%; z-index: 1; }
-  .eventail .centre { flex: 0 1 36%; z-index: 2; margin-inline: -4%; }
-  .eventail .gauche { transform: rotate(-7deg) translateY(1.2rem); }
-  .eventail .droite { transform: rotate(7deg) translateY(1.2rem); }
-
-  /* Les trois cas, une image chacun (à gauche, puis à droite, puis à gauche) */
-  .cas { display: grid; gap: 3rem; max-width: 52rem; margin: 12rem auto 0; }
-  .un-cas { display: grid; grid-template-columns: minmax(0, 0.75fr) minmax(0, 1fr); grid-template-areas: "image texte"; gap: 1.4rem; align-items: center; }
-  .un-cas:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 0.75fr); grid-template-areas: "texte image"; }
-  .un-cas .tel { grid-area: image; border-width: 0.4rem; border-radius: 1.8rem; box-shadow: 0 1.4rem 2.2rem -1.2rem rgb(4 20 50 / 0.45); }
-  .un-cas .tel img { border-radius: 1.45rem; }
-  .un-cas .texte { grid-area: texte; display: grid; gap: 0.6rem; }
-  .etiquette { justify-self: start; font: 700 0.8rem/1 var(--texte); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: rgb(21 101 192 / 0.1); border-radius: 99rem; padding: 0.45rem 0.8rem; }
-  .un-cas h2 { font-size: clamp(1.35rem, 4.2vw, 2.2rem); line-height: 1.1; }
-  .un-cas p { color: var(--encre-douce); font-size: clamp(0.92rem, 2.4vw, 1.05rem); }
-
-  /* Les questions, fermées : on ouvre celle qui intéresse */
-  .questions { max-width: 44rem; margin: 4rem auto 0; display: grid; gap: 0.7rem; }
-  .questions h2 { font-size: clamp(1.5rem, 4.5vw, 2.1rem); text-align: center; margin-bottom: 0.6rem; }
-  .questions details { background: var(--carte); border: 1px solid var(--trait); border-radius: 1rem; padding: 1rem 1.2rem; }
-  .questions summary { cursor: pointer; font: 600 1.05rem/1.3 var(--texte); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-  .questions summary::-webkit-details-marker { display: none; }
-  .questions summary::after { content: "+"; font: 700 1.4rem/1 var(--titre); color: var(--accent); }
-  .questions details[open] summary::after { content: "–"; }
-  .questions details p { color: var(--encre-douce); margin-top: 0.6rem; }
-
-  /* Les trois chiffres */
-  .chiffres { display: grid; gap: 1px; background: var(--trait); border: 1px solid var(--trait); border-radius: 1.4rem; overflow: hidden; margin-top: 4rem; }
-  .chiffres div { background: var(--carte); padding: 1.4rem 1.3rem; display: grid; gap: 0.2rem; }
-  .chiffres strong { font: 800 2.6rem/1 var(--titre); color: var(--accent); font-variant-numeric: tabular-nums; }
-  .chiffres span { color: var(--encre-douce); font-size: 0.95rem; }
-
-  /* Devenir testeur */
-  .testeur { margin-top: 4rem; scroll-margin-top: 1.5rem; background: var(--bleu-nuit); color: var(--sur-bleu); border-radius: 1.6rem; padding: 2.4rem 1.4rem; display: grid; gap: 1.6rem; justify-items: center; text-align: center; }
-  .testeur h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); }
-  .testeur > p { color: var(--sur-bleu-doux); }
-  .etapes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; width: 100%; max-width: 44rem; counter-reset: etape; }
-  .etapes li {
-    counter-increment: etape; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.4rem 1rem;
-    text-align: left; background: rgb(255 255 255 / 0.08); border: 1px solid rgb(255 255 255 / 0.18);
-    border-radius: 1.2rem; padding: 1.2rem;
-  }
-  .etapes li::before {
-    content: counter(etape); grid-column: 1; grid-row: 1 / span 2; width: 2.6rem; height: 2.6rem; border-radius: 50%;
-    background: var(--sur-bleu); color: var(--bleu-nuit); display: grid; place-items: center;
-    font: 800 1.2rem/1 var(--titre);
-  }
-  .etapes li > * { grid-column: 2; }
-  .etapes h3 { font-size: 1.2rem; }
-  .etapes .aide { font-size: 0.85rem; border-left: 2px solid rgb(255 255 255 / 0.35); padding-left: 0.7rem; }
-  .etapes p { color: var(--sur-bleu-doux); font-size: 0.95rem; }
-  .etapes .bouton { justify-self: start; margin-top: 0.5rem; font-size: 0.95rem; padding: 0.8rem 1.1rem; }
-  .petit { font-size: 0.85rem; color: var(--sur-bleu-doux); }
-
-  /* Le pied de page */
-  .pied { border-top: 1px solid var(--trait); margin-top: 4rem; }
-  .pied .bord { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; justify-content: space-between; padding-block: 1.6rem calc(2rem + env(safe-area-inset-bottom, 0px)); font-size: 0.88rem; color: var(--encre-douce); }
-  .pied nav { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }
-  .pied nav a { color: var(--encre); text-underline-offset: 3px; text-decoration-color: var(--trait); }
-  .pied nav a:hover { text-decoration-color: currentColor; }
-
-  @media (min-width: 52rem) {
-    .chiffres { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .cas { max-width: 46rem; }
-    .un-cas { grid-template-columns: 14rem minmax(0, 1fr); gap: 3.5rem; }
-    .un-cas:nth-child(even) { grid-template-columns: minmax(0, 1fr) 14rem; }
-  }
-  @media (max-width: 34rem) {
-    .cas { margin-top: 11rem; gap: 2.4rem; }
-    .un-cas { gap: 1rem; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after { transition: none !important; }
-  }
-</style>
+<link rel="stylesheet" href="site.css?v=2026-12-22">
 </head>
 <body>
 
@@ -188,7 +29,7 @@
   <div class="bord">
     <header class="entete">
       <a class="marque" href="./"><img src="images/icone.png" alt="" width="160" height="160">MyRevent</a>
-      <a class="lien" href="#legal">Informations légales</a>
+      <a class="lien" href="aide.html">Aide</a>
     </header>
     <div class="accroche">
       <h1>Ce qu'il vous reste jusqu'à la paie.</h1>
@@ -244,22 +85,39 @@
 
   <section class="questions" aria-labelledby="titre-questions">
     <h2 id="titre-questions">Vos questions</h2>
+    <details open>
+      <summary>C'est gratuit&nbsp;?</summary>
+      <p>L'essentiel est gratuit, sans limite de durée&nbsp;: votre budget, le foyer, un groupe. Plus tard, des options payantes, facultatives, permettront d'aller plus loin. Et sans publicité.</p>
+    </details>
     <details>
-      <summary>Pourquoi créer un compte ?</summary>
+      <summary>Faut-il connecter ma banque&nbsp;?</summary>
+      <p>Non. MyRevent ne demande jamais vos identifiants bancaires. Vous notez vos dépenses, ou vous photographiez le ticket.</p>
+    </details>
+    <details>
+      <summary>Pourquoi créer un compte&nbsp;?</summary>
       <p>Pour partager un budget à deux ou en groupe, et retrouver vos chiffres si vous changez de téléphone. Un pseudo, un code secret et votre e-mail suffisent.</p>
     </details>
-    <details open>
-      <summary>C'est gratuit ?</summary>
-      <p>L'essentiel est gratuit, sans limite de durée : votre budget, le foyer, un groupe. Plus tard, des options payantes, facultatives, permettront d'aller plus loin. Et sans publicité.</p>
+    <details>
+      <summary>À deux, l'autre voit-il mon budget perso&nbsp;?</summary>
+      <p>Non. Votre budget perso reste séparé. Dans le Foyer, vous voyez tous les deux ce qui est saisi dans le Foyer, et c'est tout.</p>
     </details>
     <details>
-      <summary>Où vont mes données ?</summary>
+      <summary>Et si un ami n'a pas l'appli&nbsp;?</summary>
+      <p>Ajoutez-le quand même à votre groupe&nbsp;: il compte dans les dépenses et dans les remboursements. Il ne reçoit simplement pas de notification.</p>
+    </details>
+    <details>
+      <summary>Ça marche sans réseau&nbsp;?</summary>
+      <p>Oui, en partie. Vous voyez vos derniers chiffres et vous notez vos dépenses&nbsp;: elles partent dès que le réseau revient.</p>
+    </details>
+    <details>
+      <summary>Où vont mes données&nbsp;?</summary>
       <p>Sur un serveur situé en France. Elles ne sont jamais vendues. Vous pouvez les exporter ou tout effacer depuis l'appli.</p>
     </details>
     <details>
-      <summary>Et sur iPhone ?</summary>
+      <summary>Et sur iPhone&nbsp;?</summary>
       <p>MyRevent arrive d'abord sur Android.</p>
     </details>
+    <a class="bouton plein toute-aide" href="aide.html">Toute l'aide <span aria-hidden="true">→</span></a>
   </section>
 
   <section class="testeur" id="testeur" aria-labelledby="titre-testeur">
@@ -273,6 +131,7 @@
 <footer class="pied" id="legal">
   <div class="bord">
     <nav aria-label="Informations légales">
+      <a href="aide.html">Aide</a>
       <a href="confidentialite.html">Politique de confidentialité</a>
       <a href="cgu.html">Conditions d'utilisation</a>
       <a href="mentions-legales.html">Mentions légales</a>
